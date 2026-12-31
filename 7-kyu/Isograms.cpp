@@ -1,0 +1,19 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+bool is_isogram(std::string str) {
+  int len = str.length();
+  
+  for (int i = 0; i < len; i++) {
+    str[i] = tolower(str[i]);
+  }
+  
+  sort(str.begin(), str.end());
+  
+  for (int i = 0; i < len; i++) {
+        if (str[i] == str[i + 1])
+            return false;
+  }
+  
+  return true;
+}
